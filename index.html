@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swaad Ghar – Authentic Flavors of India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  background-color: #d48816; 
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none; 
+  margin: 0 15px; 
+  font-weight: bold;
+  font-size: 18px;
+}
+
+nav a:hover {
+  color: #060414;
+}
+
+header {
+  min-height: 300px; 
+  background-image: url(banner.jpg); 
+  background-size: cover; 
+  background-position: center; 
+  color: white;
+  text-align: center;
+  position: relative; 
+  padding: 80px 20px;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+header h1,
+header p {
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-family: 'Tangerine', cursive; 
+  font-size: 160px; 
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 24px;
+}
+
+#Menu {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.food {
+  display: inline-block;          
+  width: 250px;                   
+  margin: 15px;                    
+  padding: 15px;                   
+  border: 1px solid #ddd;          
+  border-radius: 10px;             
+  background-color: white;         
+  text-align: center;              
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.food img {
+  width: 100%;                     
+  height: auto;                    
+  object-fit: cover;               
+  border-radius: 10px 10px 0 0;   
+  transition: transform 0.2s;
+}
+
+.food:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.food p {
+  margin: 5px 0;                   
+  font-size: 1em;                  
+  line-height: 1.3;                
+  color: #333;                     
+}
+
+.food p b {
+  color: #ff6600;                  
+}
+
+.food p em {
+  font-size: 0.9em;                
+  color: #666;                     
+}
+
+#About {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+#About h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.about {
+  display: block;
+  background-color: white;
+  padding: 40px 30px;
+  border: 2px solid #ddd;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 800px;
+  text-align: left;
+  margin: 0 auto 30px;
+}
+
+.about p {
+  font-size: 1.1em;
+  line-height: 1.8;
+  margin: 0 0 20px 0;
+}
+
+#About img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  margin: 20px auto 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+#About img:hover {
+  transform: scale(1.05);
+}
+
+#Stores {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.Stores {
+  display: inline-block;          
+  width: 250px;                    
+  margin: 15px;                    
+  padding: 15px;                   
+  border: 1px solid #ddd;          
+  border-radius: 10px;             
+  background-color: white;         
+  text-align: center;              
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;                
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.Stores img {
+  width: 100%;                     
+  height: auto;                    
+  object-fit: cover;               
+  border-radius: 10px 10px 0 0;   
+  transition: transform 0.3s;
+}
+
+.Stores:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.Stores:hover img {
+  transform: scale(1.05);
+}
+
+.Stores p {
+  margin: 5px 0;                   
+  font-size: 1em;                  
+  line-height: 1.3;                
+  color: #333;                     
+}
+
+.Stores p b {
+  color: #ff6600;                  
+}
+
+.Stores p em {
+  font-size: 0.9em;                
+  color: #666;                     
+}
+
+#TableBooking {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f8f8;
+}
+
+#TableBooking h2 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.booking-box {
+  display: inline-block;
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+.booking-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-box input {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+}
+
+.booking-box button {
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  background-color: #ff6600;
+  color: white;
+  font-size: 1em;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#contact {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.Contact {
+  display:inline-block;
+  width:auto;
+  margin: 15px;                    
+  padding: 15px;                   
+  border: 1px solid #ddd;          
+  border-radius: 10px;             
+  background-color: white;         
+  text-align: center;  
+} 
+
+.Contact p {
+  margin: 5px 0;                   
+  font-size: 1em;                  
+  line-height: 1.3;                
+  color: #333;                     
+}  
+
+footer{
+  background-color: #d48816;  
+  padding: 15px;
+  text-align: center;
+}
+
+@media (max-width: 768px){
+  .food, .Stores, .booking-box {
+    width: 90%;
+    margin: 15px auto;
+  }
+  #About img {
+    max-width: 90%;
+  }
+  header h1 {
+    font-size: 80px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#Menu">Menu</a>
+    <a href="#About">About</a>
+    <a href="#Stores">Stores</a>
+    <a href="#contact">Contact</a>
+    <a href="#TableBooking">Table Booking</a>
+</nav>
+
+<header>
+    <h1>Swad Ghar</h1>
+    <p>"Experience the Authentic Flavors of Incredible India"</p>
+</header>
+
+<section id="Menu">
+    <h2>Our Menu</h2>
+    <div class="food" >
+        <img src="Butter-Chicken.jpg" alt="butter chicken">
+        <p>Butter Chicken</p>
+        <p><b>price:₹200</b></p>
+        <p><em>a unique north indian flavour</em></p>
+    </div>
+    <div class="food">
+      <img src="tikka.jpg" alt="paneer">
+      <p>Paneer tikka Masala</p>
+      <p><b>Price:₹150</b></p>
+      <p><em>a veg delight</em></p>
+    </div>
+    <div class="food">
+      <img src="biryani.jpg" alt="biryani">
+      <p>Chicken Biryani</p>
+      <p><b>Price:₹250</b></p>
+      <p><em>unique taste of hydrabad</em></p>
+    </div>
+    <div class="food">
+      <img src="foody.jpg" alt="chili">
+      <p>konkani fish thali</p>
+      <p><b>Price:₹300</b></p>
+      <p><em>Authentic flavors of konkan</em></p>
+    </div>
+</section>
+
+<section id="About">
+     <h2>About Us</h2>
+     <div class="about">
+         <p>"At Swad Ghar, we bring you authentic taste of India with recipes rooted in tradition and love."</p>
+    </div>
+    <img src="shoppic.png" alt="shop">
+</section>
+
+<section id="Stores">
+     <h2>Our Stores</h2>
+     <div class="Stores">
+     <img src="pune.jpeg" alt="pune">
+     <p><b>📍Pune</b></p>
+     <p>shivajinagar,JM road</p>
+     </div>
+     <div class="Stores">
+     <img src="delhi.jpg" alt="delhi">
+     <p><b>📍Delhi</b></p>
+     <p>Rajouri Garden,west delhi</p>
+     </div>
+     <div class="Stores">  
+     <img src="chennai.jpeg" alt="chennai">
+     <p><b>📍Chennai</b></p>
+     <p>2nd Cross Street, Royapettah, Chennai</p>
+     </div>
+</section>
+
+<section id="TableBooking">
+  <h2>Book Your Table Now</h2>
+  <div class="booking-box">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="date" required>
+      <input type="time" required>
+      <input type="number" placeholder="Number of Guests" min="1" required>
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="Contact">
+  <h2>Contact Us</h2>
+  <p>📍 pune,delhi,chennai</p>
+  <p>📞 +91 98765 43210</p>
+  <p>✉️ swadghar@email.com</p>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Swad Ghar | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
